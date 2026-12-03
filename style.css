@@ -1,0 +1,479 @@
+/* =========================================================
+   1. CSS VARIABLES & BASE RESET (Mobile-First Approach)
+   ========================================================= */
+:root {
+  --primary-color: #0b53b5;      /* Deep Royal Blue */
+  --primary-dark: #083d87;       /* Darker Blue for hover */
+  --accent-color: #f26b4e;       /* Coral Accent for hero highlight */
+  --bg-light: #f4f6f9;           /* Soft off-white page background */
+  --surface-white: #ffffff;      /* Card & form surface */
+  --text-dark: #1f2937;          /* Main readable text */
+  --text-muted: #556070;         /* Secondary text */
+  --border-color: #d1d9e6;       /* Input & subtle borders */
+  --radius: 0.6rem;
+  --shadow-sm: 0 0.2rem 0.6rem rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 0.6rem 1.4rem rgba(11, 83, 181, 0.14);
+  --transition-speed: 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%; /* 1rem = 16px */
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  line-height: 1.65;
+  min-height: 100vh;
+}
+
+.container {
+  width: 90%;
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+.section-spacing {
+  padding-block: 3rem;
+}
+
+.section-title {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 1.5rem;
+}
+
+/* =========================================================
+   2. KEYFRAME ANIMATIONS
+   ========================================================= */
+/* Color-changing animation on the Hero Role heading */
+@keyframes colorShift {
+  0%   { color: #f26b4e; }
+  33%  { color: #0b53b5; }
+  66%  { color: #e04f8a; }
+  100% { color: #f26b4e; }
+}
+
+/* Smooth fade-in and slide-up entrance */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section-animate {
+  animation: fadeInUp 0.7s ease-out both;
+}
+
+/* =========================================================
+   3. HEADER & NAVIGATION (Flexbox)
+   ========================================================= */
+.site-header {
+  background-color: var(--primary-color);
+  color: var(--surface-white);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-sm);
+}
+
+.header-container {
+  display: flex;
+  flex-direction: column; /* Stacked on small mobile screens */
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block: 1rem;
+}
+
+.logo {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--surface-white);
+  text-decoration: none;
+  letter-spacing: 0.03em;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.nav-links a {
+  color: var(--surface-white);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding-bottom: 0.2rem;
+  border-bottom: 0.125rem solid transparent;
+  transition: color var(--transition-speed), border-color var(--transition-speed), transform var(--transition-speed);
+  display: inline-block;
+}
+
+.nav-links a:hover,
+.nav-links a:focus {
+  color: #ffd6cc;
+  border-bottom-color: var(--accent-color);
+  transform: translateY(-0.12rem);
+}
+
+/* =========================================================
+   4. HERO SECTION (Flexbox)
+   ========================================================= */
+.hero {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  padding-block: 3.5rem;
+}
+
+.hero-container {
+  display: flex;
+  flex-direction: column; /* Text above image on mobile */
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5rem;
+  text-align: center;
+}
+
+.hero-text {
+  flex: 1;
+}
+
+.hero-greeting {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--text-dark);
+}
+
+.hero-role {
+  font-size: clamp(2.1rem, 5.5vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-block: 0.35rem 1rem;
+  animation: colorShift 5s infinite ease-in-out;
+}
+
+.hero-tagline {
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  color: var(--text-muted);
+  max-width: 34rem;
+  margin-inline: auto;
+  margin-bottom: 1.75rem;
+}
+
+.btn {
+  display: inline-block;
+  background-color: var(--primary-color);
+  color: var(--surface-white);
+  border: none;
+  border-radius: var(--radius);
+  padding: 0.75em 1.75em;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transition-speed), transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.btn:hover {
+  background-color: var(--primary-dark);
+  transform: translateY(-0.2rem);
+  box-shadow: var(--shadow-md);
+}
+
+.hero-image {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: center;
+}
+
+.avatar-circle {
+  width: clamp(11rem, 30vw, 17rem);
+  height: clamp(11rem, 30vw, 17rem);
+  border-radius: 50%;
+  overflow: hidden;
+  border: 0.35rem solid var(--surface-white);
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition-speed);
+}
+
+.avatar-circle:hover {
+  transform: scale(1.04);
+}
+
+.avatar-circle svg,
+.avatar-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* =========================================================
+   5. ABOUT SECTION
+   ========================================================= */
+.about-text {
+  font-size: 1rem;
+  color: var(--text-muted);
+  max-width: 65rem;
+}
+
+/* =========================================================
+   6. SKILLS SECTION (CSS Grid)
+   ========================================================= */
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr; /* 1 column on mobile */
+  gap: 1.25rem;
+}
+
+.skill-card {
+  background-color: var(--primary-color);
+  color: var(--surface-white);
+  padding: 1.5rem 1.25rem;
+  border-radius: var(--radius);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-speed), background-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.skill-card:hover {
+  background-color: var(--primary-dark);
+  transform: translateY(-0.35rem);
+  box-shadow: var(--shadow-md);
+}
+
+.skill-card h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.skill-card p {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+/* =========================================================
+   7. PROJECTS SECTION (CSS Grid)
+   ========================================================= */
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr; /* Stacked on mobile */
+  gap: 1.5rem;
+}
+
+.project-card {
+  background-color: var(--surface-white);
+  padding: 2.25rem 1.75rem;
+  border-radius: var(--radius);
+  text-align: center;
+  border: 0.0625rem solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-speed), box-shadow var(--transition-speed), border-color var(--transition-speed);
+}
+
+.project-card:hover {
+  transform: translateY(-0.4rem);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-color);
+}
+
+.project-card h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  color: var(--text-dark);
+}
+
+.project-card p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.project-tag {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  background-color: #e8f0fe;
+  padding: 0.3em 0.85em;
+  border-radius: 2rem;
+}
+
+/* =========================================================
+   8. CONTACT SECTION
+   ========================================================= */
+.contact-form {
+  background-color: var(--surface-white);
+  width: 100%;
+  max-width: 30rem;
+  margin-inline: auto;
+  padding: 2rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  border: 0.0625rem solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.7em 0.9em;
+  font-family: inherit;
+  font-size: 0.95rem;
+  border: 0.0625rem solid var(--border-color);
+  border-radius: 0.4rem;
+  transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.2rem rgba(11, 83, 181, 0.15);
+}
+
+.submit-btn {
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+/* =========================================================
+   9. FOOTER & BACK TO TOP
+   ========================================================= */
+.site-footer {
+  background-color: var(--primary-color);
+  color: var(--surface-white);
+  padding-block: 1.5rem;
+  margin-top: 2rem;
+}
+
+.footer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.social-links {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.social-links a {
+  color: var(--surface-white);
+  text-decoration: none;
+  font-weight: 500;
+  transition: opacity var(--transition-speed);
+}
+
+.social-links a:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+.back-to-top {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  background-color: var(--primary-color);
+  color: var(--surface-white);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.6em 1em;
+  border-radius: 0.4rem;
+  box-shadow: var(--shadow-md);
+  transition: background-color var(--transition-speed), transform var(--transition-speed);
+}
+
+.back-to-top:hover {
+  background-color: var(--accent-color);
+  transform: translateY(-0.2rem);
+}
+
+/* =========================================================
+   10. MEDIA QUERIES (Tablet & Desktop Breakpoints)
+   ========================================================= */
+
+/* Tablet View (>= 768px / 48em) */
+@media (min-width: 48em) {
+  .header-container {
+    flex-direction: row; /* Logo left, Nav right */
+  }
+
+  .hero-container {
+    flex-direction: row; /* Text left, Avatar right */
+    text-align: left;
+  }
+
+  .hero-tagline {
+    margin-inline: 0;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 columns on tablet */
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 columns on tablet */
+  }
+
+  .footer-container {
+    flex-direction: row;
+  }
+}
+
+/* Desktop View (>= 1024px / 64em) */
+@media (min-width: 64em) {
+  .section-spacing {
+    padding-block: 4rem;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(4, 1fr); /* 4 cards across on desktop */
+  }
+
+  .nav-links {
+    gap: 2rem;
+  }
+}
